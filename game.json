@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Pinball",
+  "description": "Launch the steel ball on a neon pinball table with bumpers, slingshots, drop targets and multiplier lanes. Free pinball in your browser.",
+  "about": "Pinball brings the flashing lights and clatter of an arcade table to your screen. Pull back the plunger, launch the steel ball into a neon-lit playfield and keep it alive with two flippers for as long as you can. You have three balls, and a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nThe ball moves with real physics: speed, angles and bounces all depend on how and when you flip. Timing the flippers to catch and aim the ball is the key to high scores. If the ball heads straight for the drain, a well-timed nudge can sometimes save it.",
+  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch. Use the left and right flippers to keep the ball in play. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge the table.",
+  "controls": [
+    {
+      "input": "← / Z · → / /",
+      "action": "Left · right flipper"
+    },
+    {
+      "input": "Touch left · right",
+      "action": "Flippers on touch screens"
+    },
+    {
+      "input": "Space (hold)",
+      "action": "Pull and launch the plunger"
+    },
+    {
+      "input": "N / ↑",
+      "action": "Nudge the table"
+    }
+  ],
+  "tips": [
+    "Do not flip wildly: wait for the ball to reach the flipper tip.",
+    "Hold a flipper up to trap the ball, then aim calmly.",
+    "Go for the drop targets early to build the multiplier.",
+    "The multiplier resets when you lose a ball."
+  ],
+  "faq": [
+    {
+      "question": "Is Pinball free to play?",
+      "answer": "Yes. Pinball is free and runs in your browser with no download or account."
+    },
+    {
+      "question": "How do I play on a phone?",
+      "answer": "Touch the left half of the screen for the left flipper and the right half for the right flipper. Hold the right side to pull the plunger."
+    },
+    {
+      "question": "What is ball save?",
+      "answer": "For the first few seconds after launch, a ball that drains is returned to you for free."
+    }
+  ],
+  "category": "Arcade",
+  "tags": [
+    "pinball",
+    "flipper",
+    "arcade",
+    "neon",
+    "physics"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "portrait",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
