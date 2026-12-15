@@ -1,36 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17102e">
   <title>Pinball</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #0a0716; --accent: #ff4fd8; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Pinball game area"></canvas>
+  <!-- Original PewPlay neon table mark: domed playfield, three pop
+       bumpers, two flippers and the steel ball. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-pinball" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="20" fill="#1b0f3a"/>
+        <path d="M22 88V42a28 28 0 0 1 56 0v46" fill="none" stroke="#5fd0ff" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="38" cy="38" r="8" fill="#c02a9a"/><circle cx="38" cy="38" r="4" fill="#f5f0ff"/>
+        <circle cx="62" cy="38" r="8" fill="#c02a9a"/><circle cx="62" cy="38" r="4" fill="#f5f0ff"/>
+        <circle cx="50" cy="54" r="8" fill="#c02a9a"/><circle cx="50" cy="54" r="4" fill="#f5f0ff"/>
+        <path d="M30 82l16-6M70 82l-16-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+        <path d="M30 82l16-6M70 82l-16-6" stroke="#ff4fd8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="50" cy="70" r="5" fill="#c8ced8"/>
+        <circle cx="48.5" cy="68.5" r="1.6" fill="#ffffff"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <canvas id="game" role="img" aria-label="Neon pinball table. Hold Space or the right side of the screen to pull the plunger, release to launch. Left and right arrows, Z and slash, or touching the left and right halves work the flippers. Light the three top lanes or knock down the three drop targets to raise the multiplier."></canvas>
+    <p id="sr-status" class="sr-only" aria-live="polite"></p>
+
+    <div id="hud" class="hidden" aria-hidden="true">
+      <span class="chip" id="chip-score">0</span>
+      <span class="chip" id="chip-ball">● Ball 1/3</span>
+      <span class="chip" id="chip-mult">▲ ×1</span>
+      <span class="chip hidden" id="chip-save">◎ Ball save</span>
+    </div>
+    <p id="msg" class="hidden" aria-hidden="true"></p>
+    <p id="keys-hint" class="hidden">← → flippers · hold Space to plunge · N nudge · Esc pause</p>
+
+    <div id="corner" class="hidden">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pinball"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Pinball</h1>
+            <p class="pp-start-lead">Pull the plunger and keep the steel ball alive on the neon table. Light all three top lanes or drop every target to raise the multiplier, up to ×5.</p>
+          </div>
+        </header>
+        <button id="btn-continue" class="pp-btn primary hidden" type="button">Continue game</button>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#241154"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#c02a9a"/><circle cx="68" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="92" cy="36" r="7" fill="#c02a9a"/><circle cx="92" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="80" cy="50" r="7" fill="#c02a9a"/><circle cx="80" cy="50" r="3.5" fill="#f5f0ff"/><path d="M58 80l18-6M102 80l-18-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="66" r="4.5" fill="#c8ced8"/><circle cx="24" cy="30" r="5" fill="#ffd23f"/><circle cx="24" cy="46" r="5" fill="#ffd23f"/><circle cx="24" cy="62" r="5" fill="#ffd23f"/><circle cx="136" cy="30" r="5" fill="#ffd23f"/><circle cx="136" cy="46" r="5" fill="#ffd23f"/><rect x="8" y="8" width="66" height="16" rx="8" fill="#161622"/><text x="41" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">5 BALLS</text></svg>
+            <h2 class="pp-mode-title">Gentle</h2>
+            <p class="pp-mode-text">Five balls, longer flippers and a generous eight-second ball save. Learn the table in peace.</p>
+            <button id="btn-gentle" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1b0f3a"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#ff4fd8"/><circle cx="68" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="92" cy="36" r="7" fill="#ff4fd8"/><circle cx="92" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="80" cy="50" r="7" fill="#ff4fd8"/><circle cx="80" cy="50" r="3.5" fill="#f5f0ff"/><path d="M58 80l16-6M102 80l-16-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><path d="M58 80l16-6M102 80l-16-6" stroke="#ff4fd8" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="64" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="72" height="16" rx="8" fill="#161622"/><text x="44" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CLASSIC</text></svg>
+            <h2 class="pp-mode-title">Classic</h2>
+            <p class="pp-mode-text">The original neon table: three balls, six seconds of ball save, multiplier up to ×5.</p>
+            <button id="btn-classic" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#12082a"/><path d="M18 30h34M10 44h30M20 58h26" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M62 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="78" cy="36" r="7" fill="#ff4fd8"/><circle cx="78" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="102" cy="36" r="7" fill="#ff4fd8"/><circle cx="102" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="90" cy="50" r="7" fill="#ff4fd8"/><circle cx="90" cy="50" r="3.5" fill="#f5f0ff"/><path d="M68 80l15-6M112 80l-15-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="62" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="44" height="16" rx="8" fill="#161622"/><text x="30" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">×1.5</text></svg>
+            <h2 class="pp-mode-title">Turbo ×1.5</h2>
+            <p class="pp-mode-text">Faster ball, shorter flippers, four seconds of ball save — every point counts half again.</p>
+            <button id="btn-turbo" class="pp-btn primary" type="button">Play</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pinball"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Pinball</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="ov-stats" class="ov-stats"></div>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch. Use the left and right flippers to keep the ball in play. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge the table.", "controls": [{"input": "← / Z · → / /", "action": "Left · right flipper"}, {"input": "Touch left · right", "action": "Flippers on touch screens"}, {"input": "Space (hold)", "action": "Pull and launch the plunger"}, {"input": "N / ↑", "action": "Nudge the table"}], "tips": ["Do not flip wildly: wait for the ball to reach the flipper tip.", "Hold a flipper up to trap the ball, then aim calmly.", "Go for the drop targets early to build the multiplier.", "The multiplier resets when you lose a ball."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

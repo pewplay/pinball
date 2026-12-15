@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Pinball",
   "description": "Launch the steel ball on a neon pinball table with bumpers, slingshots, drop targets and multiplier lanes. Free pinball in your browser.",
-  "about": "Pinball brings the flashing lights and clatter of an arcade table to your screen. Pull back the plunger, launch the steel ball into a neon-lit playfield and keep it alive with two flippers for as long as you can. You have three balls, and a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nThe ball moves with real physics: speed, angles and bounces all depend on how and when you flip. Timing the flippers to catch and aim the ball is the key to high scores. If the ball heads straight for the drain, a well-timed nudge can sometimes save it.",
-  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch. Use the left and right flippers to keep the ball in play. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge the table.",
+  "about": "Pinball brings the flashing lights and clatter of an arcade table to your screen. Pull back the plunger, launch the steel ball into a neon-lit playfield and keep it alive with two flippers for as long as you can. Classic gives you three balls, with a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nPlunger power matters: a soft pull falls back to the plunger, a medium one drops the ball in near the lanes, and a full pull sends it around the orbit. Gentle mode gives you five balls, longer flippers and a longer ball save; Turbo is faster with shorter flippers and every point counts half again. The ball moves with real physics, so timing the flippers to catch and aim it is the key to high scores. A nudge can save a draining ball, but nudge too often and the table tilts.",
+  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch: pull longer for a stronger launch. Use the left and right flippers to keep the ball in play. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge, but too many nudges tilt the table and kill the flippers.",
   "controls": [
     {
       "input": "← / Z · → / /",
@@ -20,13 +20,23 @@
     {
       "input": "N / ↑",
       "action": "Nudge the table"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    },
+    {
+      "input": "M",
+      "action": "Mute"
     }
   ],
   "tips": [
     "Do not flip wildly: wait for the ball to reach the flipper tip.",
     "Hold a flipper up to trap the ball, then aim calmly.",
+    "A medium plunge drops the ball near the lanes; a full pull makes the orbit.",
     "Go for the drop targets early to build the multiplier.",
-    "The multiplier resets when you lose a ball."
+    "The multiplier resets when you lose a ball.",
+    "Nudge once to save a drain, not three times: that is a tilt."
   ],
   "faq": [
     {
@@ -35,11 +45,19 @@
     },
     {
       "question": "How do I play on a phone?",
-      "answer": "Touch the left half of the screen for the left flipper and the right half for the right flipper. Hold the right side to pull the plunger."
+      "answer": "Touch the left half of the screen for the left flipper and the right half for the right flipper. Hold the right side to pull the plunger, and release to launch."
     },
     {
       "question": "What is ball save?",
-      "answer": "For the first few seconds after launch, a ball that drains is returned to you for free."
+      "answer": "For the first few seconds after the ball enters the playfield, a ball that drains is returned to you for free. The ◎ lamp by the drain shows when it is active."
+    },
+    {
+      "question": "What do Gentle and Turbo change?",
+      "answer": "Gentle gives five balls, longer flippers and eight seconds of ball save. Turbo has a faster ball, shorter flippers, four seconds of ball save and scores half again as many points. Classic is the original table."
+    },
+    {
+      "question": "What is a tilt?",
+      "answer": "Nudging shakes the table and can save a draining ball, but nudge too often in a row and the table tilts: the flippers stop working until the ball drains."
     }
   ],
   "category": "Arcade",
@@ -53,11 +71,11 @@
   "author": "PewPlay",
   "playMode": "SinglePlayer",
   "orientation": "portrait",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
