@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Pinball",
-  "description": "Launch the steel ball on a neon pinball table with bumpers, slingshots, drop targets and multiplier lanes. Free pinball in your browser.",
-  "about": "Pinball brings the flashing lights and clatter of an arcade table to your screen. Pull back the plunger, launch the steel ball into a neon-lit playfield and keep it alive with two flippers for as long as you can. Classic gives you three balls, with a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nPlunger power matters: a soft pull falls back to the plunger, a medium one drops the ball in near the lanes, and a full pull sends it around the orbit. Gentle mode gives you five balls, longer flippers and a longer ball save; Turbo is faster with shorter flippers and every point counts half again. The ball moves with real physics, so timing the flippers to catch and aim it is the key to high scores. A nudge can save a draining ball, but nudge too often and the table tilts.",
-  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch: pull longer for a stronger launch. Use the left and right flippers to keep the ball in play. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge, but too many nudges tilt the table and kill the flippers.",
+  "description": "Launch the steel ball on a retro diner pinball table with bumpers, slingshots, drop targets and multiplier lanes. Free pinball in your browser.",
+  "about": "Pinball brings the chrome, cream and teal of a retro diner table to your screen. Pull back the plunger, launch the steel ball into the teal playfield and keep it alive with two flippers for as long as you can. Classic gives you three balls, with a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nPlunger power matters: a soft pull falls back to the plunger, a medium one drops the ball in near the lanes, and a full pull sends it around the orbit. Gentle mode gives you five balls, longer flippers and a longer ball save; Turbo is faster with shorter flippers and every point counts half again. The ball moves with real physics, so timing the flippers to catch and aim it is the key to high scores. A nudge can save a draining ball, but nudge too often and the table tilts.",
+  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch: pull longer for a stronger launch. Use the left and right flippers to keep the ball in play — on touch, hold the left or right side of the screen, where the ghost flipper pads appear. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge, but too many nudges tilt the table and kill the flippers. The red button at the top right switches to fullscreen.",
   "controls": [
     {
       "input": "← / Z · → / /",
@@ -11,7 +11,7 @@
     },
     {
       "input": "Touch left · right",
-      "action": "Flippers on touch screens"
+      "action": "Flippers (ghost pads show where); hold right to plunge"
     },
     {
       "input": "Space (hold)",
@@ -28,6 +28,10 @@
     {
       "input": "M",
       "action": "Mute"
+    },
+    {
+      "input": "Red button (top right)",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -45,7 +49,7 @@
     },
     {
       "question": "How do I play on a phone?",
-      "answer": "Touch the left half of the screen for the left flipper and the right half for the right flipper. Hold the right side to pull the plunger, and release to launch."
+      "answer": "Touch the left half of the screen for the left flipper and the right half for the right flipper — ghost pads at the bottom show the two sides and light up while you hold them. Before the launch, hold the right side to pull the plunger and release to launch."
     },
     {
       "question": "What is ball save?",
@@ -65,7 +69,7 @@
     "pinball",
     "flipper",
     "arcade",
-    "neon",
+    "retro",
     "physics"
   ],
   "author": "PewPlay",
