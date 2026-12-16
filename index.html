@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17102e">
+  <meta name="theme-color" content="#14666b">
   <title>Pinball</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Original PewPlay neon table mark: domed playfield, three pop
+  <!-- Original PewPlay retro-diner table mark: domed playfield, three pop
        bumpers, two flippers and the steel ball. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-pinball" viewBox="0 0 100 100">
-        <rect width="100" height="100" rx="20" fill="#1b0f3a"/>
-        <path d="M22 88V42a28 28 0 0 1 56 0v46" fill="none" stroke="#5fd0ff" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="38" cy="38" r="8" fill="#c02a9a"/><circle cx="38" cy="38" r="4" fill="#f5f0ff"/>
-        <circle cx="62" cy="38" r="8" fill="#c02a9a"/><circle cx="62" cy="38" r="4" fill="#f5f0ff"/>
-        <circle cx="50" cy="54" r="8" fill="#c02a9a"/><circle cx="50" cy="54" r="4" fill="#f5f0ff"/>
+        <rect width="100" height="100" rx="20" fill="#0d4a52"/>
+        <path d="M22 88V42a28 28 0 0 1 56 0v46" fill="none" stroke="#f3e9d2" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="38" cy="38" r="8" fill="#e4572e"/><circle cx="38" cy="38" r="4" fill="#fff6e3"/>
+        <circle cx="62" cy="38" r="8" fill="#e4572e"/><circle cx="62" cy="38" r="4" fill="#fff6e3"/>
+        <circle cx="50" cy="54" r="8" fill="#e4572e"/><circle cx="50" cy="54" r="4" fill="#fff6e3"/>
         <path d="M30 82l16-6M70 82l-16-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
-        <path d="M30 82l16-6M70 82l-16-6" stroke="#ff4fd8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M30 82l16-6M70 82l-16-6" stroke="#e4572e" stroke-width="2.5" stroke-linecap="round"/>
         <circle cx="50" cy="70" r="5" fill="#c8ced8"/>
         <circle cx="48.5" cy="68.5" r="1.6" fill="#ffffff"/>
       </symbol>
@@ -29,19 +29,41 @@
   </svg>
 
   <main id="app">
-    <canvas id="game" role="img" aria-label="Neon pinball table. Hold Space or the right side of the screen to pull the plunger, release to launch. Left and right arrows, Z and slash, or touching the left and right halves work the flippers. Light the three top lanes or knock down the three drop targets to raise the multiplier."></canvas>
+    <canvas id="game" role="img" aria-label="Retro diner pinball table. Hold Space or the right side of the screen to pull the plunger, release to launch. Left and right arrows, Z and slash, or touching the left and right halves work the flippers. Light the three top lanes or knock down the three drop targets to raise the multiplier."></canvas>
     <p id="sr-status" class="sr-only" aria-live="polite"></p>
 
-    <div id="hud" class="hidden" aria-hidden="true">
-      <span class="chip" id="chip-score">0</span>
-      <span class="chip" id="chip-ball">● Ball 1/3</span>
-      <span class="chip" id="chip-mult">▲ ×1</span>
-      <span class="chip hidden" id="chip-save">◎ Ball save</span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Classic</div>
+      <div class="mode-sub" id="hud-mode-sub">3 balls · ball save 6s</div>
+    </div>
+
+    <div id="scoreboard" class="hidden" aria-hidden="true">
+      <div class="sb-side left">
+        <div class="sb-name">● Ball</div>
+        <div class="sb-score" id="sb-ball">1/3</div>
+      </div>
+      <div class="sb-main">
+        <div class="sb-name">Score</div>
+        <div class="sb-score big" id="sb-score">0</div>
+        <div class="sb-note" id="sb-note"></div>
+      </div>
+      <div class="sb-side right">
+        <div class="sb-name">▲ Bonus</div>
+        <div class="sb-score" id="sb-mult">×1</div>
+      </div>
     </div>
     <p id="msg" class="hidden" aria-hidden="true"></p>
     <p id="keys-hint" class="hidden">← → flippers · hold Space to plunge · N nudge · Esc pause</p>
 
-    <div id="corner" class="hidden">
+    <div id="touch-pads" class="hidden" aria-hidden="true">
+      <div class="pad pad-left" id="pad-left">◀ LEFT FLIPPER</div>
+      <div class="pad pad-right" id="pad-right">RIGHT FLIPPER ▶</div>
+    </div>
+
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -56,25 +78,25 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pinball"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Pinball</h1>
-            <p class="pp-start-lead">Pull the plunger and keep the steel ball alive on the neon table. Light all three top lanes or drop every target to raise the multiplier, up to ×5.</p>
+            <p class="pp-start-lead">Pull the plunger and keep the steel ball alive on the retro diner table. Light all three top lanes or drop every target to raise the multiplier, up to ×5. On touch, hold the left or right side for the flippers; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <button id="btn-continue" class="pp-btn primary hidden" type="button">Continue game</button>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#241154"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#c02a9a"/><circle cx="68" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="92" cy="36" r="7" fill="#c02a9a"/><circle cx="92" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="80" cy="50" r="7" fill="#c02a9a"/><circle cx="80" cy="50" r="3.5" fill="#f5f0ff"/><path d="M58 80l18-6M102 80l-18-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="66" r="4.5" fill="#c8ced8"/><circle cx="24" cy="30" r="5" fill="#ffd23f"/><circle cx="24" cy="46" r="5" fill="#ffd23f"/><circle cx="24" cy="62" r="5" fill="#ffd23f"/><circle cx="136" cy="30" r="5" fill="#ffd23f"/><circle cx="136" cy="46" r="5" fill="#ffd23f"/><rect x="8" y="8" width="66" height="16" rx="8" fill="#161622"/><text x="41" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">5 BALLS</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#14666b"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#f3e9d2" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#e4572e"/><circle cx="68" cy="36" r="3.5" fill="#fff6e3"/><circle cx="92" cy="36" r="7" fill="#e4572e"/><circle cx="92" cy="36" r="3.5" fill="#fff6e3"/><circle cx="80" cy="50" r="7" fill="#e4572e"/><circle cx="80" cy="50" r="3.5" fill="#fff6e3"/><path d="M58 80l18-6M102 80l-18-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="66" r="4.5" fill="#c8ced8"/><circle cx="24" cy="30" r="5" fill="#f2b632"/><circle cx="24" cy="46" r="5" fill="#f2b632"/><circle cx="24" cy="62" r="5" fill="#f2b632"/><circle cx="136" cy="30" r="5" fill="#f2b632"/><circle cx="136" cy="46" r="5" fill="#f2b632"/><rect x="8" y="8" width="66" height="16" rx="8" fill="#0d2f34"/><text x="41" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">5 BALLS</text></svg>
             <h2 class="pp-mode-title">Gentle</h2>
             <p class="pp-mode-text">Five balls, longer flippers and a generous eight-second ball save. Learn the table in peace.</p>
             <button id="btn-gentle" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1b0f3a"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#ff4fd8"/><circle cx="68" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="92" cy="36" r="7" fill="#ff4fd8"/><circle cx="92" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="80" cy="50" r="7" fill="#ff4fd8"/><circle cx="80" cy="50" r="3.5" fill="#f5f0ff"/><path d="M58 80l16-6M102 80l-16-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><path d="M58 80l16-6M102 80l-16-6" stroke="#ff4fd8" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="64" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="72" height="16" rx="8" fill="#161622"/><text x="44" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CLASSIC</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#0d4a52"/><path d="M52 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#f3e9d2" stroke-width="3"/><circle cx="68" cy="36" r="7" fill="#e4572e"/><circle cx="68" cy="36" r="3.5" fill="#fff6e3"/><circle cx="92" cy="36" r="7" fill="#e4572e"/><circle cx="92" cy="36" r="3.5" fill="#fff6e3"/><circle cx="80" cy="50" r="7" fill="#e4572e"/><circle cx="80" cy="50" r="3.5" fill="#fff6e3"/><path d="M58 80l16-6M102 80l-16-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><path d="M58 80l16-6M102 80l-16-6" stroke="#e4572e" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="64" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="72" height="16" rx="8" fill="#0d2f34"/><text x="44" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CLASSIC</text></svg>
             <h2 class="pp-mode-title">Classic</h2>
-            <p class="pp-mode-text">The original neon table: three balls, six seconds of ball save, multiplier up to ×5.</p>
+            <p class="pp-mode-text">The original table: three balls, six seconds of ball save, multiplier up to ×5.</p>
             <button id="btn-classic" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#12082a"/><path d="M18 30h34M10 44h30M20 58h26" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M62 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#5fd0ff" stroke-width="3"/><circle cx="78" cy="36" r="7" fill="#ff4fd8"/><circle cx="78" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="102" cy="36" r="7" fill="#ff4fd8"/><circle cx="102" cy="36" r="3.5" fill="#f5f0ff"/><circle cx="90" cy="50" r="7" fill="#ff4fd8"/><circle cx="90" cy="50" r="3.5" fill="#f5f0ff"/><path d="M68 80l15-6M112 80l-15-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="62" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="44" height="16" rx="8" fill="#161622"/><text x="30" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">×1.5</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#0a353c"/><path d="M18 30h34M10 44h30M20 58h26" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M62 84V40a28 28 0 0 1 56 0v44" fill="none" stroke="#f3e9d2" stroke-width="3"/><circle cx="78" cy="36" r="7" fill="#e4572e"/><circle cx="78" cy="36" r="3.5" fill="#fff6e3"/><circle cx="102" cy="36" r="7" fill="#e4572e"/><circle cx="102" cy="36" r="3.5" fill="#fff6e3"/><circle cx="90" cy="50" r="7" fill="#e4572e"/><circle cx="90" cy="50" r="3.5" fill="#fff6e3"/><path d="M68 80l15-6M112 80l-15-6" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="62" r="4.5" fill="#c8ced8"/><rect x="8" y="8" width="44" height="16" rx="8" fill="#0d2f34"/><text x="30" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">×1.5</text></svg>
             <h2 class="pp-mode-title">Turbo ×1.5</h2>
             <p class="pp-mode-text">Faster ball, shorter flippers, four seconds of ball save — every point counts half again.</p>
             <button id="btn-turbo" class="pp-btn primary" type="button">Play</button>
