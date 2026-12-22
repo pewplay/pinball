@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Pinball",
-  "description": "Launch the steel ball on a retro diner pinball table with bumpers, slingshots, drop targets and multiplier lanes. Free pinball in your browser.",
+  "seoTitle": "Pinball: Free Retro Arcade Pinball Game Online",
+  "description": "Pinball free online: launch the steel ball on a retro diner table with bumpers, slingshots, drop targets and bonus multipliers.",
   "about": "Pinball brings the chrome, cream and teal of a retro diner table to your screen. Pull back the plunger, launch the steel ball into the teal playfield and keep it alive with two flippers for as long as you can. Classic gives you three balls, with a few seconds of ball save at the start of each one.\n\nThe table is packed with things to hit. Three pop bumpers at the top kick the ball around for 100 points each. Two slingshots above the flippers fire it back into play. Light all three rollover lanes at the top, or knock down all three drop targets on the left wall, to raise the bonus multiplier up to five times, and every point you score is multiplied.\n\nPlunger power matters: a soft pull falls back to the plunger, a medium one drops the ball in near the lanes, and a full pull sends it around the orbit. Gentle mode gives you five balls, longer flippers and a longer ball save; Turbo is faster with shorter flippers and every point counts half again. The ball moves with real physics, so timing the flippers to catch and aim it is the key to high scores. A nudge can save a draining ball, but nudge too often and the table tilts.",
-  "howToPlay": "Hold Space, or the right side of the screen, to pull the plunger and release to launch: pull longer for a stronger launch. Use the left and right flippers to keep the ball in play — on touch, hold the left or right side of the screen, where the ghost flipper pads appear. Light the three top lanes or drop all three targets to raise the multiplier. Press N to nudge, but too many nudges tilt the table and kill the flippers. The red button at the top right switches to fullscreen.",
+  "howToPlay": "Your goal in Pinball is to score as many points as possible by keeping the steel ball alive. Hold Space or the right side of the screen to pull the plunger, then release; a longer pull launches harder. Control the flippers with the Z and slash keys, the arrow keys, or by holding the left and right sides of a touchscreen.\n\nPop bumpers are worth 100 points. Light all three top lanes or drop all three targets to raise the score multiplier, up to five times. Classic gives three balls with a short ball save. Gentle gives five balls and longer flippers, while Turbo is faster with shorter flippers and 1.5 times points. Press N to nudge, but too much nudging tilts the table and disables the flippers until the ball drains.",
   "controls": [
     {
       "input": "← / Z · → / /",
@@ -43,6 +44,14 @@
     "Nudge once to save a drain, not three times: that is a tilt."
   ],
   "faq": [
+    {
+      "question": "How do you get a high score in Pinball?",
+      "answer": "Keep the ball in play by timing your flippers, and complete the three top lanes or drop targets to increase the multiplier. Catch the ball on a raised flipper when you want to aim carefully."
+    },
+    {
+      "question": "How many balls do you get in this pinball game?",
+      "answer": "Classic gives you three balls and Gentle gives you five. Each mode includes a ball save for the first few seconds, which returns a drained ball for free."
+    },
     {
       "question": "Is Pinball free to play?",
       "answer": "Yes. Pinball is free and runs in your browser with no download or account."
